@@ -148,12 +148,15 @@ button[id^="verifier-q"] {
   cursor: pointer;
 }
 
-audio,
 video,
 iframe,
 img {
   max-width: 100%;
   height: auto;
+}
+
+audio {
+  width: 100%;
 }
 
 iframe {
