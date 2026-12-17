@@ -1,0 +1,319 @@
+QUIZ WEBSITE - ALL CHANGES TO FIT ON PHONE
+============================================
+Task: "how can i arrange my site so it fits on phone now ?"
+Files changed: index.html and style.css
+File NOT changed: script.js (no logic change was needed)
+
+This file lists every single change, with the exact code, where it is,
+and what it does, explained for a first-semester Cegep computer science student.
+
+
+------------------------------------------------------------
+CHANGE 1 - index.html, line 5 in the <head>
+------------------------------------------------------------
+Added code:
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+Where: inside <head>, right after <meta charset="UTF-8" />
+
+What it means:
+- Think of the viewport as "the size of the window the phone uses to draw the page".
+- Without this line, phones pretend they are a big desktop screen about 980 pixels wide,
+  then shrink the whole page to fit. Everything looks tiny and you have to pinch-zoom.
+- With this line, you tell the phone: "use your real width as the width".
+  width=device-width = match the phone screen width.
+  initial-scale=1 = start at 100 percent zoom, not zoomed out.
+
+Example: on a phone that is 390 pixels wide, the page now thinks it has 390 pixels
+to work with, so text wraps and the layout stacks correctly.
+
+If you remove this line, all the other phone fixes below will not work properly.
+This one line is the on/off switch for mobile layout.
+
+
+------------------------------------------------------------
+CHANGE 2 - style.css, lines 1-3
+------------------------------------------------------------
+Added code:
+  * {
+    box-sizing: border-box;
+  }
+
+What it means:
+- The star * means "apply to every element".
+- box-sizing controls how width is calculated.
+- By default, if you say width: 100% plus padding: 16px, the browser ADDS them:
+  100% + 16px + 16px = wider than the screen, so you get sideways scrolling.
+- With border-box, padding is INCLUDED inside the 100%. So 100% always stays
+  exactly the width of the parent, no overflow.
+
+Analogy: like a shoe box where the padding is the tissue paper inside the box,
+not taped outside the box. The box still fits on the shelf.
+
+
+------------------------------------------------------------
+CHANGE 3 - style.css, line 14 in body
+------------------------------------------------------------
+Added code:
+  overflow-x: hidden;
+
+Full body rule is now:
+  body {
+    font-size: 16px;
+    background-color: #FFF8EE;
+    color: black;
+    display: grid;
+    margin: 0px;
+    font-family: Arial, sans-serif;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+What it means:
+- overflow-x is "what to do if something is too wide and sticks out left-right".
+- hidden means "cut it off, never show a horizontal scrollbar".
+- This is a safety net. Even if one image or word is a little too wide,
+  the user will not get stuck scrolling sideways.
+
+Note: this does not fix the cause, it just hides the symptom. The rules below
+fix the real causes.
+
+
+------------------------------------------------------------
+CHANGE 4 - style.css, lines 151-167 : images and videos scale down
+------------------------------------------------------------
+Added code:
+  audio,
+  video,
+  iframe,
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  video {
+    width: 100%;
+  }
+
+What it means, piece by piece:
+- audio, video, iframe, img = the four tags that can be too wide.
+  audio = the bat sound player, video = thunderstorm / chameleon / ostrich videos,
+  iframe = the YouTube video about the 10 percent brain myth, img = any image.
+- max-width: 100% = "never be wider than your parent box". On desktop the parent
+  is 600px wide, on phone it is about 350px wide, so the video shrinks automatically.
+- height: auto = "keep the correct shape". Without this, a video forced to be
+  narrower could look squashed. auto keeps height proportional to width.
+- iframe width: 100% = the YouTube player always fills the white card width.
+- aspect-ratio: 16 / 9 = the normal widescreen rectangle shape. This keeps the
+  YouTube video at the right height even before it loads, so the page does not jump.
+- video width: 100% = the three local mp4 videos fill the card width on phone.
+
+Before this, a video kept its original pixel size, for example 640px wide,
+on a 360px phone screen, so it stuck out. After this, it shrinks to fit.
+
+
+------------------------------------------------------------
+CHANGE 5 - style.css, lines 169-180 : text boxes fill the phone screen
+------------------------------------------------------------
+Added code:
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    max-width: 100%;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+What it means:
+- input[type="text"] = the answer box for question 8 about the chameleon.
+- input[type="number"] = the litres box for question 6 about water.
+- textarea = the big explanation box for question 9 about the ostrich.
+- select = the drop-down menu for question 5 about Einstein.
+- width: 100% + max-width: 100% = "fill the card, but never go past it".
+  On phone this makes the box easy to tap and type in.
+- font-size: 16px = very important on iPhone. If text is smaller than 16px,
+  Safari auto-zooms in when you tap the box, and the layout jumps. At 16px it does not zoom.
+- resize: vertical = for the textarea only. It means the user can drag the corner
+  to make it taller, but not wider. This stops the user from accidentally making
+  it wider than the phone.
+
+Analogy: like telling each field "stretch to fill your row in the table, but stay inside the table".
+
+
+------------------------------------------------------------
+CHANGE 6 - style.css, lines 182-198 : results table base style
+------------------------------------------------------------
+Added code:
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  th {
+    background-color: #1F2A44;
+    color: white;
+    padding: 12px;
+  }
+
+  td {
+    border: 1px solid #C9C9C9;
+    padding: 12px;
+  }
+
+What it means:
+- This is the True/False table in question 10 about the Great Wall, milk and bananas.
+- border-collapse: collapse = merge double borders into single clean lines.
+- width: 100% = table tries to fill the card.
+- th = header row cells (Affirmation / Vrai / Faux), dark blue background with white text.
+- td = normal cells, light grey border, 12px space inside.
+- This base style is for desktop. The phone-specific fix for this same table is in Change 7 below.
+
+
+------------------------------------------------------------
+CHANGE 7 - style.css, lines 200-244 : the phone-only block
+------------------------------------------------------------
+Added code:
+  @media (max-width: 640px) {
+    header {
+      padding: 16px 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+    }
+
+    main {
+      padding: 12px;
+    }
+
+    #formulaire {
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    #navigation {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 8px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+What it means, line by line for a beginner:
+
+1) @media (max-width: 640px) { ... }
+   - This is called a media query. It means "only apply the rules inside
+     when the screen is 640 pixels wide or less".
+   - 640px covers almost all phones in portrait mode (usually 360-430px)
+     plus small tablets. Desktops and laptops ignore everything inside.
+   - Think of it like an if-statement in JavaScript:
+     if (screenWidth <= 640) { apply these styles }
+
+2) header { padding: 16px 12px; }
+   - Before: 24px padding all around, which wastes space on a tiny screen.
+   - After on phone: 16px top-bottom, 12px left-right. More room for the quiz.
+
+3) h1 { font-size: 20px; }
+   - Before: 24px title. On a 360px phone, a long French title would wrap
+     onto 3 lines and push everything down.
+   - After on phone: 20px, fits on fewer lines, still readable.
+
+4) main { padding: 12px; }
+   - main is the beige area around the white quiz card.
+   - Before: 32px padding, which on phone would eat almost 64px of width.
+   - After on phone: only 12px, so the white card gets almost the full screen width.
+
+5) #formulaire { padding: 16px; border-radius: 10px; }
+   - #formulaire is the white quiz card, max 600px wide and centered.
+   - Before: 24px inner padding. After on phone: 16px, so questions have more width.
+   - border-radius slightly smaller (10px instead of 12px) to look right at small size.
+
+6) button { width: 100%; margin-top: 12px; }
+   - Before: buttons were only as wide as their text (Valider, Suivant).
+   - After on phone: every button fills the full card width and gets space above.
+   - Why: on touch screens, a full-width button is much easier to tap with a finger
+     than a small button, and you cannot miss it.
+
+7) #navigation { flex-direction: column; gap: 8px; }
+   - #navigation holds the Precedent and Suivant buttons side by side on desktop
+     using display: flex with justify-content: space-between.
+   - flex-direction: column = stack them vertically instead of side by side.
+     On a 360px screen, two buttons side by side would be squished.
+   - gap: 8px = leave 8 pixels of space between the two stacked buttons.
+
+8) table { display: block; overflow-x: auto; font-size: 14px; }
+   - This is the fix for question 10.
+   - display: block + overflow-x: auto = if the table is still too wide,
+     let it scroll left-right INSIDE the card, instead of breaking the whole page.
+     The rest of the page stays fixed, only the table slides.
+   - font-size: 14px = slightly smaller text so the three columns fit better.
+
+9) th, td { padding: 8px; }
+   - On phone, reduce inner cell space from 12px to 8px to save width.
+
+10) input[type="radio"], input[type="checkbox"] { width: 20px; height: 20px; }
+    - These are the round and square choice buttons for questions 1-4, 7 and 10.
+    - Default browser size is about 13px, too small for a finger.
+    - 20px x 20px is a bigger touch target, easier to tap without hitting the wrong answer.
+    - This follows phone accessibility guidelines.
+
+
+------------------------------------------------------------
+WHAT WAS NOT CHANGED
+------------------------------------------------------------
+- script.js: no changes. The quiz logic (show one question at a time,
+  enable Valider button, calculate score out of 100) already worked on phone,
+  only the visual layout was broken.
+- No new files, no new libraries, no build settings changed.
+- No database, no server code, no environment variables added.
+
+
+------------------------------------------------------------
+HOW TO TEST IT YOURSELF (no code needed)
+------------------------------------------------------------
+1. Open the preview link on your phone, or on your computer press F12,
+   then click the phone icon to simulate a phone screen.
+2. Try width 390px (iPhone) and 360px (Android). Check:
+   - No sideways scrolling.
+   - The bat audio player, thunderstorm video, YouTube video, chameleon and
+     ostrich videos all stay inside the white card.
+   - The Einstein drop-down, litres box, chameleon text box and ostrich
+     explanation box fill the width.
+   - Precedent and Suivant are stacked, full width, easy to tap.
+   - The question 10 table either fits or scrolls inside the card only.
+3. Rotate to landscape or resize wider than 640px: the desktop layout comes back
+   automatically because the @media block stops applying.

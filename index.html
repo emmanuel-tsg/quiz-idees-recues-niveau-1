@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Questions sur les idées reçues</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Questions sur les idées reçues</h1>
+      <p id="progression">Accueil</p>
+      <div id="barre-fond">
+        <div id="barre"></div>
+      </div>
+    </header>
+
+    <main>
+      <form id="formulaire">
+        <section id="accueil">
+          <h2>Questions sur les idées reçues</h2>
+          <p>
+            Nos jugements sont souvent influencés par des biais et des idées
+            toutes faites.
+          </p>
+          <h3>Consignes</h3>
+          <ol>
+            <li>Les questions s'affichent une à la fois</li>
+            <li>Votre pointage s'affichera à la fin</li>
+          </ol>
+          <button type="button" onclick="commencer()">Commencer</button>
+        </section>
+
+        <section id="q1">
+          <h2>Orientation des chauves-souris 🦇 👂</h2>
+          <p>
+            Écoutez cet extrait sonore : les chauves-souris utilisent
+            l'écholocation pour se repérer dans le noir, mais sont-elles
+            aveugles pour autant ?
+          </p>
+          <audio id="audio" controls src="medias/batAudio.mp3"></audio>
+          <br />
+          <input type="radio" id="q1a" name="q1" value="Réponse A" /><label
+            for="q1a"
+            >Vrai</label
+          ><br />
+          <input type="radio" id="q1b" name="q1" value="Réponse B" /><label
+            for="q1b"
+            >Faux</label
+          ><br />
+          <button type="button" id="verifier-q1" onclick="verify()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q1"></p>
+        </section>
+
+        <section id="q2">
+          <h2>Mémoire de poisson 🎣🐡</h2>
+          <p>
+            Combien de temps dure réellement la mémoire d'un poisson rouge ?
+          </p>
+          <br />
+          <input type="radio" id="q2a" name="q2" value="Réponse A" /><label
+            for="q2a"
+            >3 secondes</label
+          ><br />
+          <input type="radio" id="q2b" name="q2" value="Réponse B" /><label
+            for="q2b"
+            >24 heures</label
+          ><br />
+          <input type="radio" id="q2c" name="q2" value="Réponse C" /><label
+            for="q2c"
+            >Plusieurs mois</label
+          ><br />
+          <input type="radio" id="q2d" name="q2" value="Réponse D" /><label
+            for="q2d"
+            >Il n'a aucune mémoire</label
+          >
+          <br />
+          <button type="button" id="verifier-q2" onclick="verifyQ2()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q2"></p>
+        </section>
+
+        <section id="q3">
+          <h2>Gare aux éclairs ⛈️⚡</h2>
+          <p>
+            Observez la vidéo de cet orage : est-il vrai que la foudre ne frappe
+            jamais deux fois au même endroit ?
+          </p>
+          <video
+            id="video"
+            controls
+            src="medias/thunder.mp4"
+          ></video>
+          <br /><br />
+          <input type="radio" id="q3a" name="q3" value="Réponse A" />
+          <label for="q3a">Vrai</label><br />
+          <input type="radio" id="q3b" name="q3" value="Réponse B" />
+          <label for="q3b">Faux</label><br />
+          <button type="button" id="verifier-q3" onclick="verifyQ3()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q3"></p>
+        </section>
+
+        <section id="q4">
+          <h2>Mythe ou Vérité 🪽 👽</h2>
+          <p>Parmi ces affirmations populaires, lesquelles sont FAUSSES ?</p>
+          <br />
+          <input type="checkbox" id="q4a" name="q4" value="Réponse A" /><label
+            for="q4a"
+            >Se raser fait repousser les poils plus épais et plus foncés.</label
+          ><br />
+          <input type="checkbox" id="q4b" name="q4" value="Réponse B" /><label
+            for="q4b"
+            >Les Vikings portaient des casques à cornes au combat.</label
+          ><br />
+          <input type="checkbox" id="q4c" name="q4" value="Réponse C" /><label
+            for="q4c"
+            >Les empreintes digitales des koalas sont presque identiques à
+            celles des humains.</label
+          ><br />
+          <input type="checkbox" id="q4d" name="q4" value="Réponse D" /><label
+            for="q4d"
+            >Les taureaux sont énervés par la couleur rouge.</label
+          >
+          <br />
+          <button type="button" id="verifier-q4" onclick="verifyQ4()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q4"></p>
+        </section>
+
+        <section id="q5">
+          <h2>Albert Einstein Intelligent ou Idiot 🧠 🫪</h2>
+          <p>
+            Pourquoi dit-on souvent qu'Albert Einstein était mauvais à l'école ?
+          </p>
+          <select id="q5-response" required>
+            <option value="" selected disabled>
+              -- Sélectionnez une réponse --
+            </option>
+            <option value="examens">
+              Il a échoué ses examens de mathématiques au lycée.
+            </option>
+            <option value="notation">
+              Le système de notation de son école en Suisse avait été inversé.
+            </option>
+            <option value="physique">
+              Il refusait d'aller en cours de physique.
+            </option>
+          </select>
+          <br />
+          <button type="button" id="verifier-q5" onclick="verifyQ5()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q5"></p>
+        </section>
+
+        <section id="q6">
+          <h2>Eau et Santé 🚰 🍶</h2>
+          <p>
+            Combien de litres d'eau pure un adulte devrait-il obligatoirement
+            boire chaque jour selon une idée reçue ?
+          </p>
+          <input type="number" id="q6-response" />
+          <label for="q6-response">L</label>
+          <br />
+          <button type="button" id="verifier-q6" onclick="verifyQ6()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q6"></p>
+        </section>
+
+        <section id="q7">
+          <h2>Nous n'utilisons que 10 % de notre cerveau 🧠 💯</h2>
+          <p>
+            On entend souvent dire que l'être humain n'utilise que
+            <strong>10 % de son cerveau</strong>, laissant supposer qu'un
+            immense potentiel dort en nous. Dans la vidéo
+            <em
+              >Nous n'utilisons que 10 % de notre cerveau | Data science vs
+              Fake</em
+            >
+            de la chaîne <strong>Le Blob</strong> ci-dessous, le vidéaste
+            confronte cette affirmation aux observations de l'imagerie cérébrale
+            (IRM). D'après l'analyse présentée dans la vidéo et la réalité
+            scientifique, quelle affirmation est vraie ?
+          </p>
+          <iframe
+            src="https://www.youtube.com/embed/m_HXWID8TOQ"
+            title="Nous n'utilisons que 10 % de notre cerveau | Data science vs Fake"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          >
+          </iframe>
+          <br />
+          <br />
+          <input type="radio" id="q7a" name="q7" />
+          <label for="q7a"
+            >Nous n'utilisons effectivement que 10 % de notre cerveau au
+            quotidien, mais les 90 % restants s'activent uniquement lors d'un
+            effort intellectuel intense.</label
+          >
+          <br />
+          <input type="radio" id="q7b" name="q7" />
+          <label for="q7b"
+            >Ce chiffre vient d'une mauvaise interprétation : 10 % du cerveau
+            est composé de neurones actifs, tandis que les 90 % restants sont
+            uniquement de l'eau et de la graisse inertes.</label
+          >
+          <br />
+          <input type="radio" id="q7c" name="q7" />
+          <label for="q7c"
+            >Sauf en cas de graves lésions, nous utilisons en réalité
+            <strong>100 % de notre cerveau</strong> : toutes les zones sont
+            sollicitées à des degrés divers selon nos actions et nos
+            pensées.</label
+          >
+          <br />
+          <input type="radio" id="q7d" name="q7" />
+          <label for="q7d"
+            >Nous utilisons environ 50 % de notre cerveau le jour et les autres
+            50 % la nuit pendant le sommeil paradoxal.</label
+          >
+          <br />
+          <button type="button" id="verifier-q7" onclick="verifyQ7()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q7"></p>
+        </section>
+
+        <section id="q8">
+          <h2>Le camouflage du caméléon 🎨 🌈</h2>
+          <label for="q8-response">
+            Contrairement à l'idée reçue selon laquelle le caméléon change de
+            couleur pour se camoufler, quel est le facteur principal qui
+            déclenche ce changement ?
+          </label>
+          <video controls>
+            <source src="medias/videoCameleon.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture de vidéos.
+          </video>
+          <br />
+          <input type="text" id="q8-response" placeholder="Votre réponse..." />
+          <br />
+          <button type="button" id="verifier-q8" onclick="verifyQ8()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q8"></p>
+        </section>
+
+        <section id="q9">
+          <h2>L'autruche et le sable ⏳ ⛱️</h2>
+          <label for="q9-response">
+            Expliquez brièvement pourquoi il est faux de croire que les
+            autruches mettent la tête dans le sable lorsqu'elles ont peur.
+          </label>
+          <br />
+          <video controls muted>
+            <source src="medias/videoAutruche.mp4" type="video/mp4" />
+            Votre navigateur ne supporte pas la lecture de vidéos.
+          </video>
+          <br />
+          <textarea
+            id="q9-response"
+            rows="4"
+            placeholder="Écrivez votre explication ici..."
+          ></textarea>
+          <br />
+          <button type="button" id="verifier-q9" onclick="verifyQ9()" disabled>
+            Valider
+          </button>
+          <p id="commentaire-q9"></p>
+        </section>
+
+        <section id="q10">
+          <h2>Vrai ou Faux sur les idées reçues 🧱 🥛 🍌</h2>
+
+          <p>Indiquez si chacune de ces idées reçues est Vraie ou Fausse :</p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Affirmation</th>
+                <th>Vrai</th>
+                <th>Faux</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  La Grande Muraille de Chine est visible à l'œil nu depuis la
+                  Lune.
+                </td>
+                <td><input type="radio" name="q10a" value="vrai" /></td>
+                <td>
+                  <input type="radio" name="q10a" id="q10a" value="faux" />
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  Une consommation élevée de produits laitiers peut favoriser
+                  l'acné.
+                </td>
+                <td>
+                  <input type="radio" name="q10b" id="q10b" value="vrai" />
+                </td>
+                <td><input type="radio" name="q10b" value="faux" /></td>
+              </tr>
+              <tr>
+                <td>Le bananier est un arbre avec un tronc en bois.</td>
+                <td><input type="radio" name="q10c" value="vrai" /></td>
+                <td>
+                  <input type="radio" name="q10c" id="q10c" value="faux" />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button
+            type="button"
+            id="verifier-q10"
+            onclick="verifyQ10()"
+            disabled
+          >
+            Valider
+          </button>
+          <p id="commentaire-q10"></p>
+        </section>
+
+        <section id="fin">
+          <h2>Merci d'avoir participé !</h2>
+          <p id="resultat">0%</p>
+          <button type="button" onclick="window.location.reload()">
+            Recommencer
+          </button>
+        </section>
+        <div id="navigation">
+          <button type="button" id="btn-precedent" onclick="precedent()">
+            Précédent
+          </button>
+          <button type="button" id="btn-suivant" onclick="suivant()">
+            Suivant
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <p>Réalisé par Martin et Emmanuel (2026)</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
